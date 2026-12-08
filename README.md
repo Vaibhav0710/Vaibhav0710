@@ -10,7 +10,7 @@
   <img src="assets/cards/heading-building-light.svg" width="100%" alt="What I'm building"/>
 </picture>
 
-<a href="https://github.com/Vaibhav0710/Voting_System"><img src="assets/cards/project-voting.svg" width="33.3%" alt="Voting_System: online elections where every vote is SHA-256 chained to the one before it, across 6 Spring Boot services. Java, Spring Boot."/></a><a href="https://github.com/Vaibhav0710/Courier-management-system"><img src="assets/cards/project-courier.svg" width="33.3%" alt="Courier-management-system: delivery platform with Admin, User and Delivery Partner modules, secured with Spring Security and JWT. Java, Spring Boot."/></a><a href="https://vaibhavjain-portfolio.vercel.app/"><img src="assets/cards/project-portfolio.svg" width="33.3%" alt="Portfolio: my portfolio site with experience, projects and CV. TypeScript, live."/></a>
+<a href="https://github.com/Vaibhav0710/Voting_System"><img src="assets/cards/project-voting.svg" width="33.3%" alt="Voting_System: online elections where every vote is SHA-256 chained to the one before it, across 6 Spring Boot services. Java, Spring Boot."/></a><a href="https://github.com/Vaibhav0710/Courier-management-system"><img src="assets/cards/project-courier.svg" width="33.3%" alt="Courier-management-system: delivery platform with Admin, User and Delivery Partner modules, secured with Spring Security and JWT. Java, Spring Boot."/></a><a href="https://github.com/Vaibhav0710/LLM_Connector_BoilerPlate"><img src="assets/cards/project-llm-connector.svg" width="33.3%" alt="LLM_Connector_BoilerPlate: one REST API in front of OpenAI-compatible, Anthropic and Gemini models, with per-model token budgets from its own PostgreSQL ledger. Java, Spring Boot."/></a>
 
 [portfolio](https://vaibhavjain-portfolio.vercel.app/) &nbsp;/&nbsp; [linkedin](https://www.linkedin.com/in/-vaibhavjain/) &nbsp;/&nbsp; [resume](https://vaibhavjain-portfolio.vercel.app/Vaibhav_Jain_Java_Backend_Developer_CV.pdf) &nbsp;/&nbsp; [email](mailto:vaibhav.jain.careers@gmail.com)
 
@@ -115,6 +115,28 @@ Locking the election's chain head makes concurrent votes link one after another.
 **Next:** finish the 10,000-vote load run (p95 under 500 ms, zero errors) and publish the results.
 
 **Java 17 · Spring Boot 3.3 · Spring Cloud 2023 · Kafka · Redis · PostgreSQL · OpenFeign · Resilience4j · JJWT · Docker · Kubernetes** &nbsp;→&nbsp; [**Voting_System**](https://github.com/Vaibhav0710/Voting_System)
+
+</details>
+
+<details>
+<summary><b>LLM Connector</b>: one API for many LLM providers, with token budgets</summary>
+<br/>
+
+> A cloneable Spring Boot service that puts LLM providers behind one REST API. Most providers have no API that says how many tokens you have left, so the connector keeps its own usage ledger in PostgreSQL and enforces per-model daily and monthly budgets.
+
+| Endpoint | What it does |
+|:--|:--|
+| `GET /api/v1/models` | Each configured model, whether it can be used, and its tokens used and left |
+| `POST /api/v1/chat` | Sends a conversation to the chosen model and returns the reply with its token usage |
+| `POST /api/v1/chat/stream` | The same, streamed as Server-Sent Events |
+
+- **Three hand-written adapters** (OpenAI-compatible, Anthropic, Gemini). A provider that speaks one of these protocols needs configuration only.
+- **Budgets enforced before the call:** a model over its budget gets **429** with a `Retry-After` header, and the provider is never called.
+- **Errors as RFC 9457 problem responses**; provider error bodies and API keys never reach responses or logs.
+- **Streams time out on silence, not on total length:** an experiment showed an 8-second read timeout cut off a steadily flowing stream. Keep-alive comments during the model's hidden thinking let a disconnected caller be noticed within seconds, and cut-short streams are recorded as aborted.
+- **Tested:** 147 automated tests written test-first (JUnit 5, Mockito, WireMock, integration tests on PostgreSQL) at 96% coverage; both chat paths checked end to end against a local Ollama model and the Gemini API.
+
+**Java 21 · Spring Boot 4 · PostgreSQL · Flyway · RestClient · JUnit 5 · WireMock** &nbsp;→&nbsp; [**LLM_Connector_BoilerPlate**](https://github.com/Vaibhav0710/LLM_Connector_BoilerPlate)
 
 </details>
 

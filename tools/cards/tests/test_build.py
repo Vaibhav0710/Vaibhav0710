@@ -9,7 +9,7 @@ FONTS_DIR = Path(__file__).resolve().parents[1] / ".fonts"
 EXPECTED = {
     "hero.svg",
     "tile-booking.svg", "tile-sync.svg", "tile-speed.svg",
-    "project-voting.svg", "project-courier.svg", "project-portfolio.svg",
+    "project-voting.svg", "project-courier.svg", "project-llm-connector.svg",
     "heading-building-dark.svg", "heading-building-light.svg",
 }
 

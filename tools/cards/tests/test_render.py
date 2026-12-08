@@ -108,7 +108,7 @@ def test_copy_matches_spec():
     assert HERO.kicker == "BACKEND DEVELOPER AT INTELLIGENTDX"
     assert HERO.link == "vaibhavjain-portfolio.vercel.app ↗"
     assert [(t.number, t.unit) for t in TILES] == [("15", "lanes"), ("213 × 111 × 70", ""), ("1.7–2.5", "s")]
-    assert [p.name for p in PROJECTS] == ["Voting_System", "Courier-management-system", "Portfolio"]
+    assert [p.name for p in PROJECTS] == ["Voting_System", "Courier-management-system", "LLM_Connector_BoilerPlate"]
 
 
 def test_unknown_tile_colour_is_rejected():
