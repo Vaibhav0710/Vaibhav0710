@@ -106,11 +106,12 @@ PROJECTS = (
         language="java",
     ),
     Project(
-        slug="portfolio",
-        name="Portfolio",
-        body="My portfolio site: experience, projects and CV.",
-        foot="TypeScript · live",
-        language="typescript",
+        slug="llm-connector",
+        name="LLM_Connector_BoilerPlate",
+        body="One REST API in front of OpenAI-compatible, Anthropic and Gemini models, "
+        "with per-model token budgets from its own PostgreSQL ledger.",
+        foot="Java · Spring Boot",
+        language="java",
     ),
 )
 
