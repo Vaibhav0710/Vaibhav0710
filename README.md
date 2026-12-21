@@ -27,7 +27,7 @@
 - Designed **background sync** (Cloud Scheduler → Cloud Run Jobs → PostgreSQL) for **213 providers × 111 locations × 70 visit types**, replacing slow or timing-out external calls with indexed database reads.
 - Cut the **slot-search API** from about **2.7–3.6 s to 1.7–2.5 s** with a concurrent pager, and moved scheduling APIs to an EHR's **FHIR R4** API with unchanged API contracts.
 - Designed an **AI rule-generation platform** around Claude with validation gates and a repair loop; prompt caching cut cost per generated rule by about **27–31%**.
-- *Internship:* migrated **10 API read paths** across **5 C#/.NET microservices** from MongoDB to PostgreSQL in about **8 weeks**, verified with identical responses; **7** of them run in production.
+- Migrated **10 API read paths** across **5 C#/.NET microservices** from MongoDB to PostgreSQL in about **8 weeks**, verified with identical responses; **7** of them run in production.
 
 </details>
 
@@ -161,7 +161,7 @@ The Courier Management System is a full-stack platform: Java 21, Spring Boot 3.4
 <summary><b>Background and stack</b>: mechanical engineer turned backend developer</summary>
 <br/>
 
-- **Now:** Junior Software Developer at IntelligentDX, Pune. Intern from April 2025, full-time since November 2025.
+- **Now:** Junior Software Developer at IntelligentDX, Pune, full-time since April 2025.
 - **Education:** B.E. Mechanical (MESCOE Pune, 2019–2023), then PG-DAC (C-DAC) at Sunbeam Pune.
 - **At work:** Python (Flask), Node.js (Express), C#/.NET, PostgreSQL, Redis, BigQuery, Google Cloud.
 - **In projects and training:** Java, Spring Boot, Spring Cloud, Kafka, Resilience4j, Docker, Kubernetes, Prometheus, Grafana.
